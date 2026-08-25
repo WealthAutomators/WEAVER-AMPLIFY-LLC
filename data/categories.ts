@@ -6,7 +6,7 @@ export const categories: Category[] = [
     slug: "electronics",
     name: "Electronics",
     image: "/categories/electronics.jpg",
-    description: "Smart gadgets, audio gear, and everyday tech essentials.",
+    description: "Smart gadgets, displays, and everyday tech essentials.",
     productCount: 3,
   },
   {
@@ -22,7 +22,7 @@ export const categories: Category[] = [
     slug: "bathroom",
     name: "Bathroom",
     image: "/categories/bathroom.jpg",
-    description: "Towels, organizers, and bathroom essentials.",
+    description: "Towels, mats, and bathroom essentials.",
     productCount: 2,
   },
   {
@@ -46,15 +46,15 @@ export const categories: Category[] = [
     slug: "beauty",
     name: "Beauty",
     image: "/categories/beauty.jpg",
-    description: "Skincare, hair care, and personal care favorites.",
+    description: "Skincare, tools, and personal care favorites.",
     productCount: 2,
   },
   {
     id: "7",
     slug: "sports-outdoors",
-    name: "Sports",
+    name: "Sports & Outdoors",
     image: "/categories/sports-outdoors.jpg",
-    description: "Gear for fitness, yoga, and outdoor activities.",
+    description: "Gear for fitness, yoga, camping, and outdoor activities.",
     productCount: 2,
   },
   {

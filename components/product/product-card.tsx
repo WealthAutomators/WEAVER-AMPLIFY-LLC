@@ -131,7 +131,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
 
         <div className="mt-4 flex flex-1 flex-col gap-1.5">
           <Link href={`/product/${product.slug}`}>
-            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-primary line-clamp-2">
+            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-secondary line-clamp-2">
               {product.name}
             </h3>
           </Link>

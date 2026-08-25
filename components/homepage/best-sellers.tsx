@@ -1,49 +1,59 @@
 "use client";
 
-import { useState } from "react";
-import { bestSellerTabs, homepageBestsellerSlugs } from "@/data/homepage";
-import { getBestsellerProducts, getProductsBySlugs } from "@/data/products";
+import Link from "next/link";
+import { homepageBestsellerSlugs } from "@/data/homepage";
+import { getProductsBySlugs } from "@/data/products";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { ProductCard } from "@/components/product/product-card";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export function BestSellers() {
-  const [activeTab, setActiveTab] = useState("all");
-  const curatedBestsellers = getProductsBySlugs(homepageBestsellerSlugs);
-  const bestsellers = getBestsellerProducts();
+  const products = getProductsBySlugs(homepageBestsellerSlugs);
+  const featured = products[0];
+  const standard = products.slice(1, 4);
+  const narrow = products[4];
 
-  const filtered =
-    activeTab === "all"
-      ? curatedBestsellers
-      : bestsellers.filter((p) => p.categorySlug === activeTab).slice(0, 4);
+  if (!featured) return null;
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-14 md:py-20">
       <Container>
-        <SectionHeading title="Best Sellers" viewMoreLink="/best-sellers" />
-
-        <div className="mb-8 flex flex-wrap gap-2">
-          {bestSellerTabs.map((tab) => (
-            <button
-              key={tab.slug}
-              onClick={() => setActiveTab(tab.slug)}
-              className={cn(
-                "rounded-full px-5 py-2 text-sm font-medium transition-colors",
-                activeTab === tab.slug
-                  ? "bg-primary text-white"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="mb-10 flex items-end justify-between">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            THE ONES EVERYONE WANTS
+          </h2>
+          <Button variant="link" asChild className="hidden text-secondary sm:inline-flex">
+            <Link href="/best-sellers">View All →</Link>
+          </Button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="grid gap-4 md:grid-cols-12 md:gap-6">
+          <div className="md:col-span-5 lg:col-span-6">
+            <ProductCard product={featured} />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:col-span-4 lg:col-span-3">
+            {standard.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {narrow && (
+            <div className="flex flex-col gap-4 md:col-span-3">
+              <ProductCard product={narrow} />
+              <div className="flex flex-1 flex-col justify-center rounded-sm border border-border bg-primary p-6 text-white">
+                <p className="font-heading text-xs font-semibold uppercase tracking-widest text-secondary">
+                  Editor&apos;s Pick
+                </p>
+                <p className="font-display mt-2 text-xl font-bold leading-tight">
+                  Top-rated finds across every category.
+                </p>
+                <Button asChild size="sm" className="mt-4 w-fit bg-accent text-white hover:bg-accent/90">
+                  <Link href="/best-sellers">Shop Best Sellers</Link>
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </Container>
     </section>
