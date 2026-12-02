@@ -5,13 +5,6 @@ export const company = {
   description:
     "WEAVER AMPLIFY LLC is a creative marketplace for useful products, fresh upgrades, and unexpected finds across every part of everyday life.",
   email: "Weaveramplifyllc@gmail.com",
-  address: {
-    street: "830 W 1880 N",
-    city: "OREM",
-    state: "UT",
-    zip: "84057",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/weaveramplifyllc",
     facebook: "https://facebook.com/weaveramplifyllc",

@@ -32,7 +32,7 @@ export default function AboutPage() {
               beauty, wellness, and play.
             </p>
             <p className="mt-4">
-              Based in Orem, Utah, we work with reliable suppliers to offer competitive prices
+              We work with reliable suppliers to offer competitive prices
               without compromising on quality. Every product in our catalog is selected with care,
               and our team is dedicated to making your shopping experience smooth from browsing
               to checkout.
