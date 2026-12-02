@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
     name: "Elena R.",
     rating: 5,
     text: "I've had the MagnaSpark Magnetic Tiles Set for about a month and use it with the kids. Highlights for me: 100 magnetic pieces and multiple shapes. Exactly as described.",
-    location: "Orem, UT",
+    location: "Austin, TX",
     product: "MagnaSpark Magnetic Tiles Set",
   },
   {
@@ -78,7 +78,7 @@ export const testimonials: Testimonial[] = [
     name: "Sarah N.",
     rating: 5,
     text: "Simple, well designed, and it just works. The DreamWave Nursery Sound Machine gets used in the nursery, and I still appreciate the auto-off timer every time.",
-    location: "Orem, UT",
+    location: "Denver, CO",
     product: "DreamWave Nursery Sound Machine",
   },
 ];
