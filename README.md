@@ -26,4 +26,3 @@ When duplicating this template for a new store:
 
 - **Name:** WEAVER AMPLIFY LLC
 - **Email:** Weaveramplifyllc@gmail.com
-- **Address:** 830 W 1880 N, OREM, UT 84057
